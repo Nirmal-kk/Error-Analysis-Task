@@ -1,34 +1,37 @@
-from database import connect
+from database import get_connection
+
 
 class Customer:
 
     @staticmethod
     def add_customer(name, email):
 
-        conn = connect()
-        cur = conn.cursor()
+        conn = get_connection()
+        cursor = conn.cursor()
 
-        cur.execute(
-            "INSERT INTO customers(name,email) VALUES(?,?)",
+        cursor.execute(
+            """
+            INSERT INTO customers(name,email)
+            VALUES(?,?)
+            """,
             (name, email)
         )
 
         conn.commit()
         conn.close()
 
-        print("Customer Added Successfully")
-
     @staticmethod
-    def view_customers():
+    def get_all_customers():
 
-        conn = connect()
-        cur = conn.cursor()
+        conn = get_connection()
+        cursor = conn.cursor()
 
-        cur.execute("SELECT * FROM customers")
+        cursor.execute(
+            "SELECT * FROM customers"
+        )
 
-        rows = cur.fetchall()
+        customers = cursor.fetchall()
 
         conn.close()
 
-        for row in rows:
-            print(row)
+        return customers

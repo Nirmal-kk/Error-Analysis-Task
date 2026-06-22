@@ -1,20 +1,24 @@
-from database import connect
+from database import get_connection
 
-class Payment:
+
+class PaymentService:
 
     @staticmethod
     def process_payment(invoice_id):
 
-        conn = connect()
-        cur = conn.cursor()
+        conn = get_connection()
+        cursor = conn.cursor()
 
-        cur.execute("""
-        UPDATE invoices
-        SET status='Paid'
-        WHERE id=?
-        """, (invoice_id,))
+        cursor.execute(
+            """
+            UPDATE invoices
+            SET status='Paid'
+            WHERE id=?
+            """,
+            (invoice_id,)
+        )
 
         conn.commit()
         conn.close()
 
-        print("Payment Successful")
+        return True

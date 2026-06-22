@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Module Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Module Analysis Report</h1>
+
+<h2>Status</h2>
+
+<h3>{{ overall_status }}</h3>
+
+<table>
+
+<tr>
+    <th>Check</th>
+    <th>Expected</th>
+    <th>Actual</th>
+    <th>Status</th>
+</tr>
+
+{% for row in report %}
+
+<tr>
+
+    <td>{{ row.item }}</td>
+    <td>{{ row.expected }}</td>
+    <td>{{ row.actual }}</td>
+    <td>{{ row.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">
+    Back To Billing System
+</a>
+
+</body>
+</html>

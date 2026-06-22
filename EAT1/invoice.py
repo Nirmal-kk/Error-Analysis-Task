@@ -1,34 +1,41 @@
-from database import connect
+from database import get_connection
+
 
 class Invoice:
 
     @staticmethod
-    def generate_invoice(customer_id, amount):
+    def create_invoice(customer_id, amount):
 
-        conn = connect()
-        cur = conn.cursor()
+        conn = get_connection()
+        cursor = conn.cursor()
 
-        cur.execute("""
-        INSERT INTO invoices(customer_id,amount,status)
-        VALUES(?,?,?)
-        """, (customer_id, amount, "Pending"))
+        cursor.execute(
+            """
+            INSERT INTO invoices
+            (customer_id, amount, status)
+            VALUES (?, ?, ?)
+            """,
+            (customer_id, amount, "Pending")
+        )
 
         conn.commit()
         conn.close()
 
-        print("Invoice Generated")
-
     @staticmethod
-    def view_invoices():
+    def get_all_invoices():
 
-        conn = connect()
-        cur = conn.cursor()
+        conn = get_connection()
+        cursor = conn.cursor()
 
-        cur.execute("SELECT * FROM invoices")
+        cursor.execute(
+            """
+            SELECT *
+            FROM invoices
+            """
+        )
 
-        rows = cur.fetchall()
+        invoices = cursor.fetchall()
 
         conn.close()
 
-        for row in rows:
-            print(row)
+        return invoices

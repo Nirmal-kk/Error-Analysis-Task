@@ -2,14 +2,17 @@ import sqlite3
 
 DB_NAME = "billing.db"
 
-def connect():
+
+def get_connection():
     return sqlite3.connect(DB_NAME)
 
-def create_tables():
-    conn = connect()
-    cur = conn.cursor()
 
-    cur.execute("""
+def initialize_database():
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
     CREATE TABLE IF NOT EXISTS customers(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
@@ -17,13 +20,14 @@ def create_tables():
     )
     """)
 
-    cur.execute("""
+    cursor.execute("""
     CREATE TABLE IF NOT EXISTS invoices(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         customer_id INTEGER,
         amount REAL,
-        status TEXT,
-        FOREIGN KEY(customer_id) REFERENCES customers(id)
+        status TEXT DEFAULT 'Pending',
+        FOREIGN KEY(customer_id)
+        REFERENCES customers(id)
     )
     """)
 
