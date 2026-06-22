@@ -1,10 +1,10 @@
 from database import get_connection
 
 
-class PaymentService:
+class PaymentManager:
 
     @staticmethod
-    def process_payment(invoice_id):
+    def ProcessPayment(invoice_id):
 
         conn = get_connection()
         cursor = conn.cursor()
